@@ -7,6 +7,9 @@ import numpy as np
 import os
 from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent
+DATASET_DIR = BASE_DIR / "student_resource" / "dataset"
+
 print("🔍 Debugging and Creating test_out.csv")
 print("=" * 50)
 
@@ -14,8 +17,8 @@ print("=" * 50)
 print(f"Current working directory: {os.getcwd()}")
 
 # Check if data files exist
-train_path = '/Users/yuvraj/Desktop/AmazonML/student_resource/dataset/train.csv'
-test_path = '/Users/yuvraj/Desktop/AmazonML/student_resource/dataset/test.csv'
+train_path = DATASET_DIR / "train.csv"
+test_path = DATASET_DIR / "test.csv"
 
 print(f"\n📁 Checking data files:")
 print(f"Train file exists: {os.path.exists(train_path)}")
@@ -23,15 +26,15 @@ print(f"Test file exists: {os.path.exists(test_path)}")
 
 if not os.path.exists(train_path):
     print("❌ Train file not found! Let's check what's in the directory:")
-    dataset_dir = '/Users/yuvraj/Desktop/AmazonML/student_resource/dataset/'
-    if os.path.exists(dataset_dir):
+    dataset_dir = DATASET_DIR
+    if dataset_dir.exists():
         print("Files in dataset directory:")
         for file in os.listdir(dataset_dir):
             print(f"  - {file}")
     else:
         print("Dataset directory doesn't exist!")
         print("Available directories:")
-        for item in os.listdir('/Users/yuvraj/Desktop/AmazonML/'):
+        for item in os.listdir(BASE_DIR):
             print(f"  - {item}")
 
 # Try to load data
@@ -76,7 +79,7 @@ try:
     })
     
     # Save file
-    output_path = '/Users/yuvraj/Desktop/AmazonML/test_out.csv'
+    output_path = BASE_DIR / "test_out.csv"
     submission_df.to_csv(output_path, index=False)
     
     print(f"✅ test_out.csv created successfully!")
@@ -105,7 +108,7 @@ except Exception as e:
     traceback.print_exc()
 
 print(f"\n🔍 Final check - files in current directory:")
-for file in os.listdir('/Users/yuvraj/Desktop/AmazonML/'):
+for file in os.listdir(BASE_DIR):
     if file.endswith('.csv'):
         print(f"  ✅ {file}")
     else:

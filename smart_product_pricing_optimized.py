@@ -14,6 +14,10 @@ warnings.filterwarnings('ignore')
 plt.style.use('default')
 sns.set_palette("husl")
 
+BASE_DIR = Path(__file__).resolve().parent
+DATASET_DIR = BASE_DIR / "student_resource" / "dataset"
+OUTPUT_DIR = BASE_DIR
+
 print("🚀 Smart Product Pricing Challenge - Optimized Solution")
 print("=" * 60)
 
@@ -25,8 +29,8 @@ print("\n📊 STEP 1: Loading and Exploring Dataset")
 print("-" * 40)
 
 # Load the datasets
-train_df = pd.read_csv('/Users/yuvraj/Desktop/AmazonML/student_resource/dataset/train.csv')
-test_df = pd.read_csv('/Users/yuvraj/Desktop/AmazonML/student_resource/dataset/test.csv')
+train_df = pd.read_csv(DATASET_DIR / "train.csv")
+test_df = pd.read_csv(DATASET_DIR / "test.csv")
 
 print(f"✅ Training data shape: {train_df.shape}")
 print(f"✅ Test data shape: {test_df.shape}")
@@ -551,7 +555,7 @@ submission_df = pd.DataFrame({
 })
 
 # Save submission file
-submission_path = '/Users/yuvraj/Desktop/AmazonML/test_out.csv'
+submission_path = OUTPUT_DIR / "test_out.csv"
 submission_df.to_csv(submission_path, index=False)
 
 print(f"✅ Submission file saved to: {submission_path}")
@@ -595,7 +599,7 @@ plt.xlabel('Feature Importance')
 plt.title(f'Top 20 Feature Importances ({best_model_name})')
 plt.gca().invert_yaxis()
 plt.tight_layout()
-plt.savefig('/Users/yuvraj/Desktop/AmazonML/feature_importance.png', dpi=300, bbox_inches='tight')
+plt.savefig(OUTPUT_DIR / "feature_importance.png", dpi=300, bbox_inches='tight')
 plt.show()
 
 # Create evaluation visualization
@@ -617,7 +621,7 @@ axes[1].set_ylabel('Residuals')
 axes[1].set_title('Residuals Plot')
 
 plt.tight_layout()
-plt.savefig('/Users/yuvraj/Desktop/AmazonML/model_evaluation.png', dpi=300, bbox_inches='tight')
+plt.savefig(OUTPUT_DIR / "model_evaluation.png", dpi=300, bbox_inches='tight')
 plt.show()
 
 print("\n✅ Step 10 Complete: Feature analysis finished!")

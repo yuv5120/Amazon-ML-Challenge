@@ -21,6 +21,11 @@ warnings.filterwarnings('ignore')
 plt.style.use('seaborn-v0_8')
 sns.set_palette("husl")
 
+BASE_DIR = Path(__file__).resolve().parent
+DATASET_DIR = BASE_DIR / "student_resource" / "dataset"
+OUTPUT_DIR = BASE_DIR
+IMAGE_BASE_DIR = BASE_DIR / "images"
+
 print("🚀 Smart Product Pricing Challenge - Complete Solution")
 print("=" * 60)
 
@@ -32,8 +37,8 @@ print("\n📊 STEP 1: Loading and Exploring Dataset")
 print("-" * 40)
 
 # Load the datasets
-train_df = pd.read_csv('/Users/yuvraj/Desktop/AmazonML/student_resource/dataset/train.csv')
-test_df = pd.read_csv('/Users/yuvraj/Desktop/AmazonML/student_resource/dataset/test.csv')
+train_df = pd.read_csv(DATASET_DIR / "train.csv")
+test_df = pd.read_csv(DATASET_DIR / "test.csv")
 
 print(f"✅ Training data shape: {train_df.shape}")
 print(f"✅ Test data shape: {test_df.shape}")
@@ -94,7 +99,7 @@ axes[1, 1].set_xlabel('Sample ID')
 axes[1, 1].set_ylabel('Price ($)')
 
 plt.tight_layout()
-plt.savefig('/Users/yuvraj/Desktop/AmazonML/price_analysis.png', dpi=300, bbox_inches='tight')
+plt.savefig(OUTPUT_DIR / "price_analysis.png", dpi=300, bbox_inches='tight')
 plt.show()
 
 # Analyze catalog content length
@@ -312,8 +317,8 @@ import cv2
 from tqdm import tqdm
 
 # Create directories for images
-train_img_dir = '/Users/yuvraj/Desktop/AmazonML/images/train'
-test_img_dir = '/Users/yuvraj/Desktop/AmazonML/images/test'
+train_img_dir = str(IMAGE_BASE_DIR / "train")
+test_img_dir = str(IMAGE_BASE_DIR / "test")
 
 os.makedirs(train_img_dir, exist_ok=True)
 os.makedirs(test_img_dir, exist_ok=True)
@@ -654,7 +659,7 @@ axes[1].set_ylabel('Residuals')
 axes[1].set_title('Residuals Plot')
 
 plt.tight_layout()
-plt.savefig('/Users/yuvraj/Desktop/AmazonML/model_evaluation.png', dpi=300, bbox_inches='tight')
+plt.savefig(OUTPUT_DIR / "model_evaluation.png", dpi=300, bbox_inches='tight')
 plt.show()
 
 print("\n✅ Step 8 Complete: Model evaluation finished!")
@@ -698,7 +703,7 @@ submission_df = pd.DataFrame({
 })
 
 # Save submission file
-submission_path = '/Users/yuvraj/Desktop/AmazonML/test_out.csv'
+submission_path = OUTPUT_DIR / "test_out.csv"
 submission_df.to_csv(submission_path, index=False)
 
 print(f"✅ Submission file saved to: {submission_path}")
@@ -740,7 +745,7 @@ plt.xlabel('Feature Importance')
 plt.title('Top 20 Feature Importances')
 plt.gca().invert_yaxis()
 plt.tight_layout()
-plt.savefig('/Users/yuvraj/Desktop/AmazonML/feature_importance.png', dpi=300, bbox_inches='tight')
+plt.savefig(OUTPUT_DIR / "feature_importance.png", dpi=300, bbox_inches='tight')
 plt.show()
 
 # Analyze text vs image feature importance
@@ -829,7 +834,7 @@ The model successfully predicts product prices using both textual and visual inf
 )
 
 # Save methodology summary
-with open('/Users/yuvraj/Desktop/AmazonML/methodology_summary.md', 'w') as f:
+with open(OUTPUT_DIR / "methodology_summary.md", 'w') as f:
     f.write(methodology_summary)
 
 print("✅ Methodology summary saved to: methodology_summary.md")

@@ -30,7 +30,7 @@ This produces `test_out.csv` in the project root.
 
 ## Important note about paths
 
-Several scripts currently use absolute paths like `/Users/yuvraj/Desktop/AmazonML/...`. If your repo lives elsewhere, update those paths or change them to relative paths like `student_resource/dataset/train.csv`.
+All scripts now use repo-relative paths (for example `student_resource/dataset/train.csv`). You can run them from anywhere as long as the repo structure stays intact.
 
 ## Project structure
 

@@ -5,19 +5,24 @@ This is a simplified version for testing purposes
 
 import pandas as pd
 import numpy as np
+from pathlib import Path
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.ensemble import RandomForestRegressor
 import warnings
 warnings.filterwarnings('ignore')
 
+BASE_DIR = Path(__file__).resolve().parent
+DATASET_DIR = BASE_DIR / "student_resource" / "dataset"
+OUTPUT_DIR = BASE_DIR
+
 print("🚀 Quick Test - Generating test_out.csv")
 print("=" * 50)
 
 # Load data
 print("Loading data...")
-train_df = pd.read_csv('/Users/yuvraj/Desktop/AmazonML/student_resource/dataset/train.csv')
-test_df = pd.read_csv('/Users/yuvraj/Desktop/AmazonML/student_resource/dataset/test.csv')
+train_df = pd.read_csv(DATASET_DIR / "train.csv")
+test_df = pd.read_csv(DATASET_DIR / "test.csv")
 
 print(f"✅ Training data: {train_df.shape}")
 print(f"✅ Test data: {test_df.shape}")
@@ -59,7 +64,7 @@ submission_df = pd.DataFrame({
 })
 
 # Save to file
-submission_path = '/Users/yuvraj/Desktop/AmazonML/test_out.csv'
+submission_path = OUTPUT_DIR / "test_out.csv"
 submission_df.to_csv(submission_path, index=False)
 
 print(f"✅ test_out.csv created at: {submission_path}")
